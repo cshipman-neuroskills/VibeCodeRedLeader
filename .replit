@@ -1,0 +1,34 @@
+entrypoint = "app/page.tsx"
+hidden = [".next", "node_modules", ".pnpm-store"]
+
+run = "pnpm dev"
+
+[nix]
+channel = "stable-24_05"
+
+[packager]
+language = "nodejs"
+
+[packager.features]
+packageSearch = true
+guessImports = true
+enabledForHosting = true
+
+[languages.typescript]
+pattern = "**/{*.ts,*.tsx,*.js,*.jsx}"
+
+[languages.typescript.languageServer]
+start = ["typescript-language-server", "--stdio"]
+
+[[ports]]
+localPort = 3000
+externalPort = 80
+
+[deployment]
+build = ["sh", "-c", "pnpm install && pnpm build"]
+run = ["sh", "-c", "pnpm start"]
+deploymentTarget = "autoscale"
+ignorePorts = false
+
+[env]
+NEXT_TELEMETRY_DISABLED = "1"

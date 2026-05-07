@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - REPLIT_DB_URL=http://db:3001
+    depends_on:
+      - db
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+
+  db:
+    image: node:22-alpine
+    working_dir: /db
+    volumes:
+      - ./docker/db-server.mjs:/db/server.mjs
+      - db-data:/db/data
+    command: node server.mjs
+
+volumes:
+  db-data:
